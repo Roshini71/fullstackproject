@@ -5,7 +5,6 @@ const bodyParser = require("body-parser");
 const cors = require("cors");
 const path = require('path');
 const nodemailer = require('nodemailer');
-
 const app = express();
 const PORT = 3000;
 
@@ -59,8 +58,8 @@ app.use(session({
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'roshinim.23csd@kongu.edu',     // ⬅️ CHANGE TO YOUR GMAIL
-    pass: 'twxr axna uxnc afur'         // ⬅️ CHANGE TO YOUR APP PASSWORD
+    user: 'roshinimagudeeswaran@gmail.com',     // ⬅️ CHANGE TO YOUR GMAIL
+    pass: 'jgpt xokb mrhd raxe'         // ⬅️ CHANGE TO YOUR APP PASSWORD
   }
 });
 
@@ -75,7 +74,7 @@ async function sendVerificationEmail(email, token) {
   const verificationLink = `http://localhost:3000/verify-email.html?token=${token}`;
   
   const mailOptions = {
-    from: 'your-email@gmail.com', // ⬅️ SAME AS ABOVE
+    from: 'roshinimagudeeswaran@gmail.com', // ⬅️ SAME AS ABOVE
     to: email,
     subject: 'Verify Your Email - GeoAttendance Pro',
     html: `
@@ -300,8 +299,8 @@ function requireAdmin(req, res, next) {
   }
 }
 
-const OFFICE_LAT = 10.575111;
-const OFFICE_LON = 77.244652;
+const OFFICE_LAT = 11.274539;
+const OFFICE_LON = 77.607281;
 const GEOFENCE_RADIUS_METERS = 100;
 
 function getDistance(lat1, lon1, lat2, lon2) {
@@ -408,7 +407,7 @@ app.post('/api/resend-verification', async (req, res) => {
     await sendVerificationEmail(email, verificationToken);
 
     res.json({ 
-      message: 'Verification email sent! Please check your inbox.'
+      message: 'Verification email sent! Please check your inbox!'
     });
     
   } catch (err) {
